@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Laboratorio de las Ideas Locas</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Arial', sans-serif;
+      background: linear-gradient(135deg, #5b6ee1, #7f53ac, #ff6f91);
+      overflow-x: hidden;
+      color: white;
+      min-height: 100vh;
+      position: relative;
+    }
+
+    /* Fondo animado */
+    .background-symbols {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .symbol {
+      position: absolute;
+      font-size: 2rem;
+      font-weight: bold;
+      color: rgba(255, 255, 255, 0.18);
+      animation: floatSymbol linear infinite;
+      user-select: none;
+    }
+
+    @keyframes floatSymbol {
+      0% {
+        transform: translateY(110vh) rotate(0deg) scale(0.8);
+        opacity: 0;
+      }
+      10% {
+        opacity: 1;
+      }
+      90% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-20vh) rotate(360deg) scale(1.2);
+        opacity: 0;
+      }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 950px;
+      margin: 40px auto;
+      padding: 30px;
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 24px;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
+      backdrop-filter: blur(8px);
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 10px;
+      font-size: 2.5rem;
+    }
+
+    .subtitle {
+      text-align: center;
+      font-size: 1.1rem;
+      margin-bottom: 25px;
+    }
+
+    .info-box {
+      background: rgba(255, 255, 255, 0.12);
+      border-left: 6px solid #ffd166;
+      padding: 18px 20px;
+      border-radius: 16px;
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+
+    .info-box strong {
+      color: #ffe082;
+    }
+
+    .authors {
+      text-align: center;
+      margin-bottom: 25px;
+      font-size: 1rem;
+      font-weight: bold;
+      color: #fff3cd;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 15px;
+      margin: 25px 0;
+    }
+
+    .card {
+      background: white;
+      color: #333;
+      padding: 20px;
+      border-radius: 18px;
+      font-size: 1.15rem;
+      font-weight: bold;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.22);
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      margin: 20px 0;
+    }
+
+    button {
+      border: none;
+      border-radius: 14px;
+      padding: 14px 22px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-primary {
+      background: #ffd166;
+      color: #333;
+    }
+
+    .btn-primary:hover {
+      background: #ffe08a;
+      transform: scale(1.05);
+    }
+
+    .btn-secondary {
+      background: #06d6a0;
+      color: white;
+    }
+
+    .btn-secondary:hover {
+      background: #0ce0ab;
+      transform: scale(1.05);
+    }
+
+    .btn-danger {
+      background: #ef476f;
+      color: white;
+    }
+
+    .btn-danger:hover {
+      background: #ff5c82;
+      transform: scale(1.05);
+    }
+
+    .timer {
+      text-align: center;
+      font-size: 2rem;
+      font-weight: bold;
+      margin: 20px 0;
+      color: #fff8dc;
+      text-shadow: 1px 1px 6px rgba(0,0,0,0.25);
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 150px;
+      border: none;
+      border-radius: 18px;
+      padding: 18px;
+      font-size: 1rem;
+      resize: vertical;
+      outline: none;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .instructions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-top: 28px;
+    }
+
+    .instruction-box {
+      background: rgba(255, 255, 255, 0.12);
+      padding: 20px;
+      border-radius: 18px;
+    }
+
+    .instruction-box h3 {
+      margin-top: 0;
+      color: #ffe082;
+    }
+
+    ul {
+      padding-left: 20px;
+      line-height: 1.6;
+    }
+
+    .footer-note {
+      margin-top: 20px;
+      text-align: center;
+      font-size: 0.95rem;
+      color: #f8f9fa;
+      opacity: 0.95;
+    }
+
+    @media (max-width: 768px) {
+      .instructions {
+        grid-template-columns: 1fr;
+      }
+
+      h1 {
+        font-size: 2rem;
+      }
+
+      .container {
+        margin: 20px;
+        padding: 22px;
+      }
+
+      .timer {
+        font-size: 1.7rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="background-symbols" id="backgroundSymbols"></div>
+
+  <div class="container">
+    <h1>🎨 Laboratorio de las Ideas Locas</h1>
+    <p class="subtitle">Genera un reto creativo y diseña una solución original.</p>
+
+    <div class="info-box">
+      <strong>Definición de creatividad:</strong><br>
+      “Hacer las tareas de manera original, dejando espacio a la curiosidad para así descubrir cosas nuevas”.
+    </div>
+
+    <div class="authors">
+      Diseñado por Ana Catalina, María Jesús y María Guadalupe
+    </div>
+
+    <div class="cards">
+      <div class="card" id="problema">Problema: ---</div>
+      <div class="card" id="recurso">Recurso/Tecnología: ---</div>
+      <div class="card" id="restriccion">Restricción: ---</div>
+    </div>
+
+    <div class="buttons">
+      <button class="btn-primary" onclick="generarReto()">Generar reto</button>
+      <button class="btn-secondary" onclick="iniciarTemporizador(180)">Iniciar 3 min</button>
+      <button class="btn-danger" onclick="reiniciarTodo()">Reiniciar</button>
+    </div>
+
+    <div class="timer" id="timer">Tiempo: 03:00</div>
+
+    <textarea id="idea" placeholder="Escribe aquí tu idea creativa..."></textarea>
+
+    <div class="instructions">
+      <div class="instruction-box">
+        <h3>Instrucciones para estudiantes</h3>
+        <ul>
+          <li>Presiona <strong>“Generar reto”</strong> para obtener una combinación aleatoria.</li>
+          <li>Lee el problema, el recurso y la restricción.</li>
+          <li>Piensa una solución original que cumpla con las tres condiciones.</li>
+          <li>Escribe tu propuesta en el cuadro de texto.</li>
+          <li>Comparte tu idea con el grupo cuando termine el tiempo.</li>
+        </ul>
+      </div>
+
+      <div class="instruction-box">
+        <h3>Instrucciones para el docente</h3>
+        <ul>
+          <li>Puede aplicarse de forma individual o en equipos.</li>
+          <li>Use el temporizador para controlar cada ronda.</li>
+          <li>Invite a presentar ideas breves al finalizar.</li>
+          <li>Evalúe originalidad, utilidad, claridad y adaptación a la restricción.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-note">
+      Dinámica para fomentar la creatividad, la curiosidad y la generación de ideas innovadoras.
+    </div>
+  </div>
+
+  <script>
+    const problemas = [
+      "Mejorar la concentración al estudiar",
+      "Reducir el estrés en época de exámenes",
+      "Hacer más atractiva una clase teórica",
+      "Promover el trabajo colaborativo",
+      "Ayudar a organizar mejor el tiempo",
+      "Facilitar el aprendizaje de conceptos difíciles",
+      "Disminuir la distracción con el celular",
+      "Fomentar la participación en clase"
+    ];
+
+    const recursos = [
+      "Inteligencia artificial",
+      "Realidad aumentada",
+      "Videojuegos",
+      "Podcast",
+      "Aplicación móvil",
+      "Código QR",
+      "Redes sociales",
+      "Chatbot",
+      "Animación digital",
+      "Plataforma web"
+    ];
+
+    const restricciones = [
+      "Debe funcionar sin internet",
+      "Debe costar menos de 10 dólares",
+      "Debe usarse en menos de 5 minutos",
+      "Debe ser accesible para personas con discapacidad visual",
+      "No puede usar pantallas",
+      "Debe incluir trabajo en pareja",
+      "Debe aplicarse en una clase universitaria",
+      "Debe ser ecológico",
+      "Debe poder explicarse en 30 segundos"
+    ];
+
+    function aleatorio(lista) {
+      return lista[Math.floor(Math.random() * lista.length)];
+    }
+
+    function generarReto() {
+      document.getElementById("problema").textContent = "Problema: " + aleatorio(problemas);
+      document.getElementById("recurso").textContent = "Recurso/Tecnología: " + aleatorio(recursos);
+      document.getElementById("restriccion").textContent = "Restricción: " + aleatorio(restricciones);
+    }
+
+    let tiempoRestante = 180;
+    let intervalo = null;
+
+    function iniciarTemporizador(segundos) {
+      clearInterval(intervalo);
+      tiempoRestante = segundos;
+      actualizarTimer();
+
+      intervalo = setInterval(() => {
+        tiempoRestante--;
+        actualizarTimer();
+
+        if (tiempoRestante <= 0) {
+          clearInterval(intervalo);
+          alert("⏰ ¡Tiempo terminado! Presenten su idea.");
+        }
+      }, 1000);
+    }
+
+    function actualizarTimer() {
+      const minutos = String(Math.floor(tiempoRestante / 60)).padStart(2, "0");
+      const segundos = String(tiempoRestante % 60).padStart(2, "0");
+      document.getElementById("timer").textContent = `Tiempo: ${minutos}:${segundos}`;
+    }
+
+    function reiniciarTodo() {
+      clearInterval(intervalo);
+      tiempoRestante = 180;
+      actualizarTimer();
+      document.getElementById("problema").textContent = "Problema: ---";
+      document.getElementById("recurso").textContent = "Recurso/Tecnología: ---";
+      document.getElementById("restriccion").textContent = "Restricción: ---";
+      document.getElementById("idea").value = "";
+    }
+
+    // Fondo interactivo con signos de pregunta y admiración
+    const container = document.getElementById("backgroundSymbols");
+    const symbols = ["?", "!", "¿", "¡"];
+
+    function crearSimbolo() {
+      const simbolo = document.createElement("div");
+      simbolo.classList.add("symbol");
+      simbolo.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+
+      simbolo.style.left = Math.random() * 100 + "vw";
+      simbolo.style.fontSize = (Math.random() * 30 + 20) + "px";
+      simbolo.style.animationDuration = (Math.random() * 8 + 8) + "s";
+      simbolo.style.animationDelay = Math.random() * 2 + "s";
+
+      container.appendChild(simbolo);
+
+      setTimeout(() => {
+        simbolo.remove();
+      }, 17000);
+    }
+
+    setInterval(crearSimbolo, 450);
+
+    // Generar un reto al cargar
+    generarReto();
+    actualizarTimer();
+  </script>
+</body>
+</html>
